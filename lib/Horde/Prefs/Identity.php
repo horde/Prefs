@@ -382,6 +382,10 @@ class Horde_Prefs_Identity implements ArrayAccess, Countable, IteratorAggregate
      */
     public function getName($ident = null)
     {
+        if (is_null($ident)) {
+            $ident = $this->_default;
+        }
+
         if (isset($this->_names[$ident])) {
             return $this->_names[$ident];
         }
